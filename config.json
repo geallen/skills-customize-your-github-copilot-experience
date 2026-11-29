@@ -72,6 +72,20 @@
           "type": "python"
         }
       ]
+    },
+    {
+      "id": "python-testing",
+      "title": "Testing Your Python Code",
+      "description": "Beginner practice writing and running unittest tests, checking edge cases, and fixing a bug.",
+      "path": "assignments/python-testing",
+      "dueDate": "2026-12-29",
+      "attachments": [
+        {
+          "name": "Starter Code",
+          "file": "starter-code.py",
+          "type": "python"
+        }
+      ]
     }
   ]
 }

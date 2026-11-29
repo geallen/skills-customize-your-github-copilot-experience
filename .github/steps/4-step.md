@@ -30,12 +30,8 @@ Now let's create a specialized custom agent that helps brainstorm assignment ide
    ---
    name: Assignment Brainstorming
    description: Brainstorm the next programming assignment for Mergington High School students
-   tools: ["search", "vscode/askQuestions"]
-   handoffs:
-     - label: "Create this assignment"
-       agent: agent
-       prompt: "Create a new assignment based on the recommendation from the brainstorming session above."
-       send: true
+   target: github-copilot
+   tools: ["search"]
    ---
 
    # Assignment Brainstorming Assistant
@@ -45,9 +41,9 @@ Now let's create a specialized custom agent that helps brainstorm assignment ide
    ## Workflow
 
    1. Scan the `assignments/` directory and `config.json` to understand what topics are already covered.
-   2. Use the `askQuestions` tool to gather the teacher's preferences — difficulty level, topic area, and any constraints.
+   2. Ask the teacher focused follow-up questions about difficulty level, topic area, and any constraints.
    3. Recommend **one** assignment: a title, the core concept, and a sentence on why it fills a curriculum gap.
-   4. Suggest using the **Create this assignment** button to build it.
+   4. Tell the teacher to switch to the default Copilot agent and ask it to create the recommended assignment.
 
    ## Rules
 
@@ -58,8 +54,8 @@ Now let's create a specialized custom agent that helps brainstorm assignment ide
    ```
 
    Let's break down the key parts:
-   - **`tools: ["search", "vscode/askQuestions"]`** — gives the agent the ability to search the codebase and present structured questions with selectable options, rather than relying on free-text back-and-forth.
-   - **`handoffs`** — defines a "Create this assignment" button. When clicked, it switches to the regular Copilot Agent mode and automatically sends a prompt referencing the brainstormed recommendation. This should trigger the `new-assignment` skill from Step 3 so that the assignment is actually created based on the brainstormed idea.
+   - **`tools: ["search"]`** — gives the agent the ability to search the codebase for existing curriculum topics.
+   - **`target: github-copilot`** — validates the agent against the Copilot harness instead of the deprecated Local harness.
    - **The body instructions** — define the agent's personality and workflow. Notice it's focused on _ideation only_ and explicitly defers implementation to the skill.
 
 ### ⌨️ Activity: Test the Brainstorming Custom Agent
@@ -80,9 +76,7 @@ Now let's create a specialized custom agent that helps brainstorm assignment ide
 
 1. The agent will scan your existing assignments, then ask you structured questions about difficulty and topic preferences. Answer the questions to narrow down the recommendation.
 
-1. Once the agent recommends an assignment, click the **Create this assignment** button to hand off to Agent Mode for implementation.
-
-   <img width="380" alt="Create this assignment handoff button" src="https://github.com/geallen/skills-customize-your-github-copilot-experience/blob/main/.github/images/handoff-button.png?raw=true" />
+1. Once the agent recommends an assignment, switch to the default Copilot agent and ask it to create the assignment. The `new-assignment` skill will handle the implementation.
 
 1. Commit and push your changes to the `main` branch.
 
